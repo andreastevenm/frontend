@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+// manggil si backend API
 import axios from "axios";
 
 export default function HomePage() {
@@ -21,7 +22,7 @@ export default function HomePage() {
       setResult(response.data);
     } catch (error) {
       console.error("Error:", error);
-      alert("Terjadi kesalahan saat menganalisis teks");
+      alert("Ada kesalahan terjadi.");
     } finally {
       setLoading(false);
     }
@@ -29,7 +30,9 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center p-6 bg-gray-50 text-black">
-      <h1 className="text-2xl font-bold mb-4">Analisis Sentimen NLP</h1>
+      <h1 className="text-2xl font-bold mb-4">
+        Analisis Kata-Kata Menggunakan NLP
+      </h1>
 
       <form
         onSubmit={handleSubmit}
@@ -37,7 +40,7 @@ export default function HomePage() {
       >
         <textarea
           className="w-full border p-2 rounded-md"
-          placeholder="Ketik pernyataan di sini..."
+          placeholder="Contoh: Saya suka Intro To AI..."
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={4}
@@ -48,7 +51,7 @@ export default function HomePage() {
           className="mt-3 w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600"
           disabled={loading}
         >
-          {loading ? "Memproses..." : "Analisis Sentimen"}
+          {loading ? "Memproses..." : "Analyze"}
         </button>
       </form>
 
@@ -63,7 +66,7 @@ export default function HomePage() {
 
           {result.label === "negatif" && result.score > 0.6 && (
             <div className="mt-4 p-3 bg-red-100 text-red-600 rounded-lg">
-              ⚠️ Sentimen negatif tinggi. Pertimbangkan tindak lanjut positif.
+              Waduhh negatif bangett.
             </div>
           )}
         </div>
